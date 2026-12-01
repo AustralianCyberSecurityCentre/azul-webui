@@ -9,6 +9,7 @@ import {
 } from "@ngrx/signals";
 import {
   ColorTheme,
+  HexViewThemeEnum,
   PluginExploreShowColumnModel,
   RelationalGraphLevel,
   SourceViewEnum,
@@ -35,6 +36,8 @@ export interface GlobalSettingState {
   hexViewGroupingSize: ValidHexSpaces;
   pluginPageColumns: PluginExploreShowColumnModel;
   bulkTagDeselectAllOnSubmit: boolean;
+  hexViewUppercase: boolean;
+  hexViewTheme: HexViewThemeEnum;
 }
 
 export const InitialGlobalSettingState: GlobalSettingState = {
@@ -64,6 +67,8 @@ export const InitialGlobalSettingState: GlobalSettingState = {
     completed_percent: false,
   },
   bulkTagDeselectAllOnSubmit: true,
+  hexViewUppercase: true,
+  hexViewTheme: HexViewThemeEnum.HIGHLIGHT_ASCII,
 };
 
 /**load from local storage*/
@@ -197,6 +202,16 @@ export const GlobalSettingStore = signalStore(
     updateBulkTagDeselectAllOnSubmit(bulkTagDeselectAllOnSubmit: boolean) {
       patchState(store, () => ({
         bulkTagDeselectAllOnSubmit: bulkTagDeselectAllOnSubmit,
+      }));
+    },
+    updateHexViewUppercase(hexViewUppercase: boolean) {
+      patchState(store, () => ({
+        hexViewUppercase: hexViewUppercase,
+      }));
+    },
+    updateHexViewTheme(hexViewTheme: HexViewThemeEnum) {
+      patchState(store, () => ({
+        hexViewTheme: hexViewTheme,
       }));
     },
   })),
