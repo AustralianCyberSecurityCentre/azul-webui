@@ -35,6 +35,7 @@ export interface GlobalSettingState {
   defaultSourceView: SourceViewEnum;
   hexViewGroupingSize: ValidHexSpaces;
   pluginPageColumns: PluginExploreShowColumnModel;
+  bulkTagDeselectAllOnSubmit: boolean;
   hexViewUppercase: boolean;
   hexViewTheme: HexViewThemeEnum;
 }
@@ -65,6 +66,7 @@ export const InitialGlobalSettingState: GlobalSettingState = {
     errors: true,
     completed_percent: false,
   },
+  bulkTagDeselectAllOnSubmit: true,
   hexViewUppercase: true,
   hexViewTheme: HexViewThemeEnum.HIGHLIGHT_ASCII,
 };
@@ -195,6 +197,11 @@ export const GlobalSettingStore = signalStore(
     ) {
       patchState(store, () => ({
         pluginPageColumns: { ...pluginPageColumns },
+      }));
+    },
+    updateBulkTagDeselectAllOnSubmit(bulkTagDeselectAllOnSubmit: boolean) {
+      patchState(store, () => ({
+        bulkTagDeselectAllOnSubmit: bulkTagDeselectAllOnSubmit,
       }));
     },
     updateHexViewUppercase(hexViewUppercase: boolean) {
