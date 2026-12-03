@@ -18,11 +18,14 @@ import {
 } from "@app/core/signal-store/global-settings.store";
 import {
   ColorTheme,
+  DimLevels,
   HexViewThemeEnum,
+  MultiColourPicker,
   RelationalGraphLevel,
   SourceViewEnum,
   ValidHexSpaces,
 } from "@app/core/signal-store/global-state.types";
+import { COLOUR_SET, DIM_COLOURS } from "@app/core/colours";
 
 @Component({
   selector: "az-settings-overlay",
@@ -60,6 +63,8 @@ export class SettingsOverlayComponent {
     pluginPageColumns: this.store.pluginPageColumns(),
     hexViewUppercase: this.store.hexViewUppercase(),
     hexViewTheme: this.store.hexViewTheme(),
+    hexViewHighlightColour: this.store.hexViewHighlightColour(),
+    hexViewDimColour: this.store.hexViewDimColour(),
   });
 
   protected settingsForm = form(this.settingsFormModel, (f) => {
@@ -76,6 +81,21 @@ export class SettingsOverlayComponent {
 
   protected SourceViewEnum = SourceViewEnum;
   protected HexViewTheme = HexViewThemeEnum;
+  protected HexViewHighlightColour = MultiColourPicker;
+  protected HexViewDimColour = DimLevels;
+  protected HexViewDimColourMap = DIM_COLOURS;
+
+  protected readonly COLOUR_SET = COLOUR_SET;
+
+  // Maintain order when rendered
+  protected keepOrder = (): number => 0;
+  protected getHexViewHighlightTheme() {
+    const colour = this.store.hexViewHighlightColour();
+
+    return this.store.theme() === this.darkColorTheme
+      ? COLOUR_SET[colour].dark
+      : COLOUR_SET[colour].light;
+  }
 
   protected faSpinner = faSpinner;
 

@@ -37,10 +37,8 @@ import { ToastComponent } from "@lib/flow/toast/toast.component";
 import { HotToastService } from "@ngxpert/hot-toast";
 import { EntityNavService } from "../entity-nav.services";
 import { HexStringSyncService } from "../hex-string-sync.service";
-import {
-  ColorTheme,
-  HexViewThemeEnum,
-} from "@app/core/signal-store/global-state.types";
+import { HexViewThemeEnum } from "@app/core/signal-store/global-state.types";
+import { COLOUR_SET } from "@app/core/colours";
 
 /** Data for a row of a 16-byte wide hexdump */
 interface HexRow {
@@ -624,13 +622,13 @@ Ctrl-C will copy selected hexadecimal.`;
   protected hexValidCharacters(hex: string): string {
     // Space -> tilde (ascii)
     if (hex >= "20" && hex <= "7e") {
-      if (this.store.theme() == ColorTheme.Dark) return "text-purple-400";
-      return "text-purple-600";
+      const highlightColour = this.store.hexViewHighlightColour();
+      return COLOUR_SET[highlightColour][this.store.theme()].text;
     }
 
     // Null bytes
     if (hex === "00") {
-      return "null-value";
+      return this.store.hexViewDimColour();
     }
 
     // Everything else
