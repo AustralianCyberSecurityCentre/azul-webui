@@ -384,8 +384,9 @@ export class EntityWrap {
       }),
       // look for uncounted feature values and recount
       ops.tap((features) => {
-        of(null).pipe(
-          ops.mergeMap(() =>
+        // FUTURE: why are we doing async this way???
+        of(true).pipe(
+          ops.mergeMap(() => 
             chunkify(
               features.filter((x) => !x?.XBinaries),
               1000,
@@ -435,8 +436,8 @@ export class EntityWrap {
             );
           }, 1),
           ops.concatAll(),
-        );
-        // .subscribe(); // TODO - is this needed?
+        )
+        .subscribe();
       }),
       ops.shareReplay(1),
     );
