@@ -637,7 +637,8 @@ Ctrl-C will copy selected hexadecimal.`;
 
   protected hexWhite(hex: string): string {
     if (hex === "00") {
-      return "null-value";
+      //return "null-value";
+      return DIM_COLOURS[this.store.hexViewDimColour()];
     }
     return "text-current";
   }
