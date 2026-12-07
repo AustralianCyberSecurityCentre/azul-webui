@@ -11,18 +11,12 @@ export interface Themes {
 }
 
 export const DIM_COLOURS = {
-  "text-gray-500": "Very subtle",
-  "text-slate-500": "Very subtle",
-  "text-zinc-500": "Subtle",
-  "text-neutral-500": "Subtle",
-  "text-gray-400": "Medium",
-  "text-slate-400": "Medium",
-  "text-zinc-400": "Medium",
-  "text-stone-400": "Medium",
-  "text-gray-300": "Strong",
-  "text-slate-300": "Strong",
-  "text-zinc-300": "Strong",
-  "text-neutral-300": "Strong",
+  Black: "text-black",
+  Dark: "text-slate-800",
+  Default: "text-slate-600",
+  Light: "text-slate-400",
+  Faint: "text-slate-200",
+  White: "text-white",
 };
 
 export const COLOUR_SET: Readonly<Record<string, Themes>> = {

@@ -131,43 +131,25 @@
         </flow-toggle>
       </flow-tooltip>
 
-      <!-- Dim settings -->
       <div class="flex flex-col gap-px">
-        <flow-label
-          [noPadding]="true"
-          for="hex-highlight-colour"
-          class="-mb-1 shrink-0"
-        >
-          Dim colour
+        <flow-label [noPadding]="true" for="hex-theme" class="-mb-1 shrink-0">
+          Theme
         </flow-label>
 
-        <div class="flex items-center gap-2">
-          <div
-            class="rounded px-2 py-1 font-mono text-sm"
-            [ngClass]="[
-              settingsFormModel().hexViewDimColour,
-              settingsFormModel().theme === darkColorTheme ? 'bg-azul-700' : '',
-            ]"
-          >
-            Sample Text
-          </div>
-
-          <select
-            flowSelect
-            id="hex-highlight-colour"
-            class="flex-1"
-            [formField]="settingsForm.hexViewDimColour"
-          >
-            @for (
-              text_colour_enums of HexViewDimColour | keyvalue: keepOrder;
-              track text_colour_enums.value
-            ) {
-              <option [value]="text_colour_enums.value">
-                {{ text_colour_enums.value }}
-              </option>
-            }
-          </select>
-        </div>
+        <select
+          flowSelect
+          id="hex-theme"
+          [formField]="settingsForm.hexViewTheme"
+        >
+          @for (
+            theme_enums of HexViewTheme | keyvalue: keepOrder;
+            track theme_enums.value
+          ) {
+            <option [value]="theme_enums.value">
+              {{ theme_enums.value }}
+            </option>
+          }
+        </select>
       </div>
     </div>
 
@@ -199,42 +181,40 @@
         </div>
       </flow-tooltip>
 
-      <div class="flex flex-col gap-px">
-        <flow-label [noPadding]="true" for="hex-theme" class="-mb-1 shrink-0">
-          Theme
-        </flow-label>
-
-        <select
-          flowSelect
-          id="hex-theme"
-          [formField]="settingsForm.hexViewTheme"
-        >
-          @for (
-            theme_enums of HexViewTheme | keyvalue;
-            track theme_enums.value
-          ) {
-            <option [value]="theme_enums.value">
-              {{ theme_enums.value }}
-            </option>
-          }
-        </select>
-      </div>
-
-      @if (settingsFormModel().hexViewTheme === HexViewTheme.HIGHLIGHT_ASCII) {
-        <div class="flex flex-col gap-px">
+      @if (settingsFormModel().hexViewTheme !== HexViewTheme.MONOCHROME) {
+        <!-- Colour settings -->
+        <div class="flex flex-col gap-2">
           <flow-label
             [noPadding]="true"
             for="hex-highlight-colour"
             class="-mb-1 shrink-0"
           >
-            Highlight Colour
+            Colour customisation
           </flow-label>
 
+          <!-- Dimmed -->
           <div class="flex items-center gap-2">
+            <div class="w-28 shrink-0 text-sm">Dimmed text</div>
+
+            <select
+              flowSelect
+              class="flex-1"
+              [formField]="settingsForm.hexViewDimColour"
+            >
+              @for (
+                text_colour_enums of HexViewDimColour | keyvalue: keepOrder;
+                track text_colour_enums.value
+              ) {
+                <option [value]="text_colour_enums.value">
+                  {{ text_colour_enums.value }}
+                </option>
+              }
+            </select>
+
             <div
               class="rounded px-2 py-1 font-mono text-sm"
               [ngClass]="[
-                getHexViewHighlightTheme().text,
+                DIM_COLOURS[settingsFormModel().hexViewDimColour],
                 settingsFormModel().theme === darkColorTheme
                   ? 'bg-azul-700'
                   : '',
@@ -242,10 +222,14 @@
             >
               Sample Text
             </div>
+          </div>
+
+          <!-- Highlighted -->
+          <div class="flex items-center gap-2">
+            <div class="w-28 shrink-0 text-sm">Highlighted</div>
 
             <select
               flowSelect
-              id="hex-highlight-colour"
               class="flex-1"
               [formField]="settingsForm.hexViewHighlightColour"
             >
@@ -259,6 +243,18 @@
                 </option>
               }
             </select>
+
+            <div
+              class="rounded px-2 py-1 font-mono text-sm"
+              [ngClass]="[
+                getHexViewHighlightTheme().text,
+                settingsFormModel().theme === darkColorTheme
+                  ? 'bg-azul-700'
+                  : '',
+              ]"
+            >
+              Sample Text
+            </div>
           </div>
         </div>
       }

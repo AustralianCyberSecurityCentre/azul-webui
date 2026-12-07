@@ -64,18 +64,12 @@ export enum MultiColourPicker {
   WHITE = "White",
 }
 
+// I feel like there is scope for more but these seem like a good starting point
 export enum DimLevels {
-  DEFAULT = "text-slate-600",
-  VERY_SUBTLE1 = "text-gray-500",
-  VERY_SUBTLE2 = "text-slate-500",
-  SUBTLE1 = "text-zinc-500",
-  SUBTLE2 = "text-neutral-500",
-  MEDIUM1 = "text-gray-400",
-  MEDIUM2 = "text-slate-400",
-  MEDIUM3 = "text-zinc-400",
-  MEDIUM4 = "text-stone-400",
-  STRONG1 = "text-gray-300",
-  STRONG2 = "text-slate-300",
-  STRONG3 = "text-zinc-300",
-  STRONG4 = "text-neutral-300",
+  BLACK = "Black",
+  DARK = "Dark",
+  DEFAULT = "Default",
+  LIGHT = "Light",
+  FAINT = "Faint",
+  WHITE = "White",
 }

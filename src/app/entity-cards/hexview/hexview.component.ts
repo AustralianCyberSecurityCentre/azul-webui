@@ -38,7 +38,7 @@ import { HotToastService } from "@ngxpert/hot-toast";
 import { EntityNavService } from "../entity-nav.services";
 import { HexStringSyncService } from "../hex-string-sync.service";
 import { HexViewThemeEnum } from "@app/core/signal-store/global-state.types";
-import { COLOUR_SET } from "@app/core/colours";
+import { COLOUR_SET, DIM_COLOURS } from "@app/core/colours";
 
 /** Data for a row of a 16-byte wide hexdump */
 interface HexRow {
@@ -628,7 +628,7 @@ Ctrl-C will copy selected hexadecimal.`;
 
     // Null bytes
     if (hex === "00") {
-      return this.store.hexViewDimColour();
+      return DIM_COLOURS[this.store.hexViewDimColour()];
     }
 
     // Everything else

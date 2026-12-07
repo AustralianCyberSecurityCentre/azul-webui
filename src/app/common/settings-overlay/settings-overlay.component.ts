@@ -86,6 +86,7 @@ export class SettingsOverlayComponent {
   protected HexViewDimColourMap = DIM_COLOURS;
 
   protected readonly COLOUR_SET = COLOUR_SET;
+  protected readonly DIM_COLOURS = DIM_COLOURS;
 
   // Maintain order when rendered
   protected keepOrder = (): number => 0;
