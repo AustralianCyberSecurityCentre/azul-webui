@@ -384,20 +384,46 @@ export class EntityWrap {
       }),
       // look for uncounted feature values and recount
       ops.tap((features) => {
-        of(null).pipe(
-          ops.mergeMap(() =>
-            chunkify(
-              features.filter((x) => !x?.XBinaries),
-              1000,
+        // FUTURE: why are we doing async this way???
+        of(true)
+          .pipe(
+            ops.mergeMap(() =>
+              chunkify(
+                features.filter((x) => !x?.XBinaries),
+                1000,
+              ),
             ),
-          ),
-          ops.map((chunk_fv) => {
-            const query_fvs = chunk_fv.map((f) => {
-              return { name: f.name, value: f.value };
-            });
-            return this.api
-              .featureValuesCountBinaries(query_fvs, { skip_count: true })
-              .pipe(
+            ops.map((chunk_fv) => {
+              const query_fvs = chunk_fv.map((f) => {
+                return { name: f.name, value: f.value };
+              });
+              return this.api
+                .featureValuesCountBinaries(query_fvs, { skip_count: true })
+                .pipe(
+                  ops.tap((d) => {
+                    for (const fv of chunk_fv) {
+                      const counted = d?.[fv.name]?.[fv.value.toString()];
+                      if (!counted) {
+                        continue;
+                      }
+                      fv.XBinaries = counted?.entities;
+                    }
+                  }),
+                  ops.tap(() => featuresChanged$.next(true)),
+                );
+            }, 1),
+            ops.concatAll(),
+            ops.mergeMap(() =>
+              chunkify(
+                features.filter((x) => !x?.XBinaries),
+                1000,
+              ),
+            ),
+            ops.map((chunk_fv) => {
+              const query_fvs = chunk_fv.map((f) => {
+                return { name: f.name, value: f.value };
+              });
+              return this.api.featureValuesCountBinaries(query_fvs, {}).pipe(
                 ops.tap((d) => {
                   for (const fv of chunk_fv) {
                     const counted = d?.[fv.name]?.[fv.value.toString()];
@@ -409,34 +435,10 @@ export class EntityWrap {
                 }),
                 ops.tap(() => featuresChanged$.next(true)),
               );
-          }, 1),
-          ops.concatAll(),
-          ops.mergeMap(() =>
-            chunkify(
-              features.filter((x) => !x?.XBinaries),
-              1000,
-            ),
-          ),
-          ops.map((chunk_fv) => {
-            const query_fvs = chunk_fv.map((f) => {
-              return { name: f.name, value: f.value };
-            });
-            return this.api.featureValuesCountBinaries(query_fvs, {}).pipe(
-              ops.tap((d) => {
-                for (const fv of chunk_fv) {
-                  const counted = d?.[fv.name]?.[fv.value.toString()];
-                  if (!counted) {
-                    continue;
-                  }
-                  fv.XBinaries = counted?.entities;
-                }
-              }),
-              ops.tap(() => featuresChanged$.next(true)),
-            );
-          }, 1),
-          ops.concatAll(),
-        );
-        // .subscribe(); // TODO - is this needed?
+            }, 1),
+            ops.concatAll(),
+          )
+          .subscribe();
       }),
       ops.shareReplay(1),
     );
