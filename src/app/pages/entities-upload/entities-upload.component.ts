@@ -484,6 +484,9 @@ export class BinariesUploadComponent implements OnDestroy {
   }
 
   onSubmit() {
+    if (this.bannerService.isReadonly()) {
+      return;
+    }
     const fv = this.uploadModel();
     const files: FileWithNewName[] = fv.files;
     const allUploads: Observable<
