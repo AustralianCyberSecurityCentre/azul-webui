@@ -80,23 +80,14 @@ export class SettingsOverlayComponent {
   protected lightColorTheme = ColorTheme.Light;
 
   protected SourceViewEnum = SourceViewEnum;
+
+  // Hex view
   protected HexViewTheme = HexViewThemeEnum;
   protected HexViewHighlightColour = MultiColourPicker;
+  protected readonly HexViewHighlightColourMap = COLOUR_SET;
   protected HexViewDimColour = DimLevels;
-  protected HexViewDimColourMap = DIM_COLOURS;
-
-  protected readonly COLOUR_SET = COLOUR_SET;
-  protected readonly DIM_COLOURS = DIM_COLOURS;
-
-  // Maintain order when rendered
+  protected readonly HexViewDimColourMap = DIM_COLOURS;
   protected keepOrder = (): number => 0;
-  protected getHexViewHighlightTheme() {
-    const colour = this.store.hexViewHighlightColour();
-
-    return this.store.theme() === this.darkColorTheme
-      ? COLOUR_SET[colour].dark
-      : COLOUR_SET[colour].light;
-  }
 
   protected faSpinner = faSpinner;
 
