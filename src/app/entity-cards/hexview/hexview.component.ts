@@ -623,12 +623,16 @@ Ctrl-C will copy selected hexadecimal.`;
     // Space -> tilde (ascii)
     if (hex >= "20" && hex <= "7e") {
       const highlightColour = this.store.hexViewHighlightColour();
-      return COLOUR_SET[highlightColour][this.store.theme()].text;
+      const theme = this.store.theme();
+
+      return COLOUR_SET[highlightColour][theme].text;
     }
 
     // Null bytes
     if (hex === "00") {
-      return DIM_COLOURS[this.store.hexViewDimColour()];
+      const dimColour = this.store.hexViewDimColour();
+
+      return DIM_COLOURS[dimColour];
     }
 
     // Everything else
@@ -637,8 +641,9 @@ Ctrl-C will copy selected hexadecimal.`;
 
   protected hexWhite(hex: string): string {
     if (hex === "00") {
-      //return "null-value";
-      return DIM_COLOURS[this.store.hexViewDimColour()];
+      const dimColour = this.store.hexViewDimColour();
+
+      return DIM_COLOURS[dimColour];
     }
     return "text-current";
   }
