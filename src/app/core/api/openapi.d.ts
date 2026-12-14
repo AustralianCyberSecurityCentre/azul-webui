@@ -2409,6 +2409,7 @@ export interface components {
     readonly Body_submit_binary_to_source_api_v0_binaries_source_post: {
       /**
        * Binary
+       * Format: binary
        * @description File to submit
        */
       readonly binary: string;
@@ -2506,6 +2507,7 @@ export interface components {
     readonly Body_submit_child_binary_to_source_api_v0_binaries_child_post: {
       /**
        * Binary
+       * Format: binary
        * @description File to submit
        */
       readonly binary: string;
