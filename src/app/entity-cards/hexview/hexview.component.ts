@@ -618,6 +618,14 @@ Ctrl-C will copy selected hexadecimal.`;
   // Defined custom colours for hex viewer. You need to use tailwind specified colours
   // https://tailwindcss.com/docs/color#using-a-custom-value
 
+  protected hexDimOffsetChange(currentKey: string, offset: number): string {
+    // TODO USE THIS TOMORROW
+    const keys = Object.keys(DIM_COLOURS);
+    const index = keys.indexOf(currentKey);
+
+    return keys[Math.max(0, Math.min(keys.length - 1, index + offset))];
+  }
+
   // See: https://en.wikipedia.org/wiki/ASCII#Character_set
   protected hexValidCharacters(hex: string): string {
     // Space -> tilde (ascii)
@@ -625,14 +633,22 @@ Ctrl-C will copy selected hexadecimal.`;
       const highlightColour = this.store.hexViewHighlightColour();
       const theme = this.store.theme();
 
-      return COLOUR_SET[highlightColour][theme].text;
+      return [
+        COLOUR_SET[highlightColour][theme].text,
+        COLOUR_SET[highlightColour][theme].hover,
+        COLOUR_SET[highlightColour][theme].highlight,
+      ].join(" ");
     }
 
     // Null bytes
     if (hex === "00") {
       const dimColour = this.store.hexViewDimColour();
 
-      return DIM_COLOURS[dimColour];
+      return [
+        DIM_COLOURS[dimColour].normal,
+        DIM_COLOURS[dimColour].hover,
+        DIM_COLOURS[dimColour].highlight,
+      ].join(" ");
     }
 
     // Everything else
@@ -643,7 +659,11 @@ Ctrl-C will copy selected hexadecimal.`;
     if (hex === "00") {
       const dimColour = this.store.hexViewDimColour();
 
-      return DIM_COLOURS[dimColour];
+      return [
+        DIM_COLOURS[dimColour].normal,
+        DIM_COLOURS[dimColour].hover,
+        DIM_COLOURS[dimColour].highlight,
+      ].join(" ");
     }
     return "text-current";
   }

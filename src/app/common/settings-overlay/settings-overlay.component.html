@@ -214,7 +214,8 @@
             <div
               class="rounded px-2 py-1 font-mono text-sm"
               [ngClass]="[
-                HexViewDimColourMap[settingsFormModel().hexViewDimColour],
+                HexViewDimColourMap[settingsFormModel().hexViewDimColour]
+                  .normal,
                 settingsFormModel().theme === darkColorTheme
                   ? 'bg-azul-700'
                   : '',
