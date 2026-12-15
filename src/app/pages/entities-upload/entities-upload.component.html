@@ -540,7 +540,9 @@
           <flow-button
             [fullWidth]="true"
             [submit]="true"
+            [disabled]="bannerService.isReadonly()"
             [type]="
+              bannerService.isReadonly() ||
               uploadForm().invalid() ||
               getRequiredFields().length > 0 ||
               uploads.size > 0
