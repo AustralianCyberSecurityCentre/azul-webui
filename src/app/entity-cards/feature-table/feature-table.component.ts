@@ -197,6 +197,7 @@ In this detailed view you may view and pivot over parts of uris and filepaths, a
     this.extentSub?.unsubscribe();
     this.extentSub = this.visibleExtent$.subscribe((_) => {
       if (this.boundedFeatures$) {
+        console.log(this.countPluginsFeature());
         this.countPluginsFeature();
       }
     });
