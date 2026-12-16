@@ -16,32 +16,38 @@ export const DIM_COLOURS = {
   Black: {
     normal: "text-black",
     hover: "[&.hovered]:!text-slate-800",
-    highlight: "[&.selected:not(.hovered)]:text-black",
+    highlight: "[&.selected]:!text-slate-800",
+    highlightNotHovered: "[&.selected:not(.hovered)]:!text-black",
   },
   Dark: {
     normal: "text-slate-800",
     hover: "[&.hovered]:!text-slate-600",
-    highlight: "[&.selected:not(.hovered)]:!text-black",
+    highlight: "[&.selected]:!text-slate-600",
+    highlightNotHovered: "[&.selected:not(.hovered)]:!text-black",
   },
   Default: {
     normal: "text-slate-600",
     hover: "[&.hovered]:!text-slate-400",
-    highlight: "[&.selected:not(.hovered)]:!text-slate-800",
+    highlight: "[&.selected]:!text-slate-400",
+    highlightNotHovered: "[&.selected:not(.hovered)]:!text-slate-800",
   },
   Light: {
     normal: "text-slate-400",
     hover: "[&.hovered]:!text-slate-200",
-    highlight: "[&.selected:not(.hovered)]:!text-slate-600",
+    highlight: "[&.selected]:!text-slate-200",
+    highlightNotHovered: "[&.selected:not(.hovered)]:!text-slate-600",
   },
   Faint: {
     normal: "text-slate-200",
     hover: "[&.hovered]:!text-white",
-    highlight: "[&.selected:not(.hovered)]:!text-slate-400",
+    highlight: "[&.selected]:!text-white",
+    highlightNotHovered: "[&.selected:not(.hovered)]:!text-slate-400",
   },
   White: {
     normal: "text-white",
     hover: "[&.hovered]:!text-white",
-    highlight: "[&.selected:not(.hovered)]:!text-slate-200",
+    highlight: "[&.selected]:!text-white",
+    highlightNotHovered: "[&.selected:not(.hovered)]:!text-slate-200",
   },
 };
 

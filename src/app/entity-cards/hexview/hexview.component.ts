@@ -622,8 +622,9 @@ Ctrl-C will copy selected hexadecimal.`;
     // TODO USE THIS TOMORROW
     const keys = Object.keys(DIM_COLOURS);
     const index = keys.indexOf(currentKey);
+    const clamp = Math.max(0, Math.min(keys.length - 1, index + offset));
 
-    return keys[Math.max(0, Math.min(keys.length - 1, index + offset))];
+    return keys[clamp];
   }
 
   // See: https://en.wikipedia.org/wiki/ASCII#Character_set
@@ -643,11 +644,14 @@ Ctrl-C will copy selected hexadecimal.`;
     // Null bytes
     if (hex === "00") {
       const dimColour = this.store.hexViewDimColour();
+      const lighter = this.hexDimOffsetChange(dimColour, 1);
+      const darker = this.hexDimOffsetChange(dimColour, -1);
 
       return [
         DIM_COLOURS[dimColour].normal,
         DIM_COLOURS[dimColour].hover,
         DIM_COLOURS[dimColour].highlight,
+        DIM_COLOURS[dimColour].highlightNotHovered,
       ].join(" ");
     }
 
@@ -663,6 +667,7 @@ Ctrl-C will copy selected hexadecimal.`;
         DIM_COLOURS[dimColour].normal,
         DIM_COLOURS[dimColour].hover,
         DIM_COLOURS[dimColour].highlight,
+        DIM_COLOURS[dimColour].highlightNotHovered,
       ].join(" ");
     }
     return "text-current";
