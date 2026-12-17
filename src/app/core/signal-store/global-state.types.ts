@@ -42,3 +42,34 @@ export enum HexViewThemeEnum {
   NO_THEME = "Dim null bytes",
   MONOCHROME = "Monochrome",
 }
+
+export enum MultiColourPicker {
+  RED = "Red",
+  ORANGE = "Orange",
+  AMBER = "Amber",
+  YELLOW = "Yellow",
+  LIME = "Lime",
+  GREEN = "Green",
+  EMERALD = "Emerald",
+  TEAL = "Teal",
+  CYAN = "Cyan",
+  SKY = "Sky",
+  BLUE = "Blue",
+  INDIGO = "Indigo",
+  VIOLET = "Violet",
+  PURPLE = "Purple",
+  FUCHSIA = "Fuchsia",
+  PINK = "Pink",
+  BLACK = "Black",
+  WHITE = "White",
+}
+
+// I feel like there is scope for more but these seem like a good starting point
+export enum DimLevels {
+  BLACK = "Black",
+  DARK = "Dark",
+  DEFAULT = "Default",
+  LIGHT = "Light",
+  FAINT = "Faint",
+  WHITE = "White",
+}

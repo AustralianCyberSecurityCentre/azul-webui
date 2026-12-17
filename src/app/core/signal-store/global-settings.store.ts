@@ -9,7 +9,9 @@ import {
 } from "@ngrx/signals";
 import {
   ColorTheme,
+  DimLevels,
   HexViewThemeEnum,
+  MultiColourPicker,
   PluginExploreShowColumnModel,
   RelationalGraphLevel,
   SourceViewEnum,
@@ -38,6 +40,8 @@ export interface GlobalSettingState {
   bulkTagDeselectAllOnSubmit: boolean;
   hexViewUppercase: boolean;
   hexViewTheme: HexViewThemeEnum;
+  hexViewHighlightColour: MultiColourPicker;
+  hexViewDimColour: DimLevels;
 }
 
 export const InitialGlobalSettingState: GlobalSettingState = {
@@ -69,6 +73,8 @@ export const InitialGlobalSettingState: GlobalSettingState = {
   bulkTagDeselectAllOnSubmit: true,
   hexViewUppercase: true,
   hexViewTheme: HexViewThemeEnum.HIGHLIGHT_ASCII,
+  hexViewHighlightColour: MultiColourPicker.RED,
+  hexViewDimColour: DimLevels.DEFAULT,
 };
 
 /**load from local storage*/
@@ -212,6 +218,16 @@ export const GlobalSettingStore = signalStore(
     updateHexViewTheme(hexViewTheme: HexViewThemeEnum) {
       patchState(store, () => ({
         hexViewTheme: hexViewTheme,
+      }));
+    },
+    updateHexViewHighlightColour(hexViewHighlightColour: MultiColourPicker) {
+      patchState(store, () => ({
+        hexViewHighlightColour: hexViewHighlightColour,
+      }));
+    },
+    updateHexViewDimColour(hexViewDimColour: DimLevels) {
+      patchState(store, () => ({
+        hexViewDimColour: hexViewDimColour,
       }));
     },
   })),

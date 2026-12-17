@@ -44,24 +44,12 @@ cdk-virtual-scroll-viewport {
   z-index: 10;
 }
 
-.null-value {
-  @apply text-slate-600;
-}
-
 .selected {
   @apply bg-yellow-300;
 }
 
 .selected:not(.hovered) {
   @apply text-black;
-}
-
-.null-value.hovered {
-  @apply text-slate-300;
-}
-
-.null-value.selected:not(.hovered) {
-  @apply text-slate-900;
 }
 
 .hovered {
