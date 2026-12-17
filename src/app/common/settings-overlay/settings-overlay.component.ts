@@ -84,9 +84,9 @@ export class SettingsOverlayComponent {
   // Hex view
   protected HexViewTheme = HexViewThemeEnum;
   protected HexViewHighlightColour = MultiColourPicker;
-  protected readonly HexViewHighlightColourMap = COLOUR_SET;
+  protected HexViewHighlightColourMap = COLOUR_SET;
   protected HexViewDimColour = DimLevels;
-  protected readonly HexViewDimColourMap = DIM_COLOURS;
+  protected HexViewDimColourMap = DIM_COLOURS;
   protected keepOrder = (): number => 0;
 
   protected faSpinner = faSpinner;

@@ -618,15 +618,6 @@ Ctrl-C will copy selected hexadecimal.`;
   // Defined custom colours for hex viewer. You need to use tailwind specified colours
   // https://tailwindcss.com/docs/color#using-a-custom-value
 
-  protected hexDimOffsetChange(currentKey: string, offset: number): string {
-    // TODO USE THIS TOMORROW
-    const keys = Object.keys(DIM_COLOURS);
-    const index = keys.indexOf(currentKey);
-    const clamp = Math.max(0, Math.min(keys.length - 1, index + offset));
-
-    return keys[clamp];
-  }
-
   // See: https://en.wikipedia.org/wiki/ASCII#Character_set
   protected hexValidCharacters(hex: string): string {
     // Space -> tilde (ascii)
@@ -644,8 +635,6 @@ Ctrl-C will copy selected hexadecimal.`;
     // Null bytes
     if (hex === "00") {
       const dimColour = this.store.hexViewDimColour();
-      const lighter = this.hexDimOffsetChange(dimColour, 1);
-      const darker = this.hexDimOffsetChange(dimColour, -1);
 
       return [
         DIM_COLOURS[dimColour].normal,
