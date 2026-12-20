@@ -127,20 +127,15 @@ export class BinariesHashLookupComponent implements OnInit, OnDestroy {
   // md5, sha1, sha256, sha512
   // hashes must not have a hash char before start and must not have one after end
   readonly pattern =
-    /(?:[^0-9a-f]|^)([0-9a-f]{32}|[0-9a-f]{40}|[0-9a-f]{64}|[0-9a-f]{128})(?:[^0-9a-f]|$)/gm;
+    /(?<![0-9a-f])(?:[0-9a-f]{32}|[0-9a-f]{40}|[0-9a-f]{64}|[0-9a-f]{128})(?![0-9a-f])/;
 
   parseHashes(text: string) {
-    text = text.toLowerCase();
+    const potential_hashes: string[] = text.toLowerCase().trim().split(/\s+/);
+    const found_hashes = potential_hashes
+      .map((value) => value.match(this.pattern)?.[0])
+      .filter((hash): hash is string => hash !== undefined);
 
-    const hashes: string[] = [];
-    let search = this.pattern.exec(text);
-    while (search) {
-      if (hashes.indexOf(search[1]) < 0) {
-        hashes.push(search[1]);
-      }
-      search = this.pattern.exec(text);
-    }
-    this.dbg(`Hashes found were:`, hashes);
-    return hashes;
+    this.dbg("Found hashes:", found_hashes);
+    return found_hashes;
   }
 }
