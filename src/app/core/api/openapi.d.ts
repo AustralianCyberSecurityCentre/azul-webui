@@ -1610,7 +1610,7 @@ export interface paths {
     readonly patch?: never;
     readonly trace?: never;
   };
-  readonly "/api/v0/status": {
+  readonly "/api/v0/users/me/opensearch": {
     readonly parameters: {
       readonly query?: never;
       readonly header?: never;
@@ -1618,10 +1618,10 @@ export interface paths {
       readonly cookie?: never;
     };
     /**
-     * Get System Status
-     * @description Return operational status events and whether user mutations are disabled.
+     * Read Users Me
+     * @description Return Opensearch access for current user.
      */
-    readonly get: operations["get_system_status_api_v0_status_get"];
+    readonly get: operations["read_users_me_api_v0_users_me_opensearch_get"];
     readonly put?: never;
     readonly post?: never;
     readonly delete?: never;
@@ -1642,26 +1642,6 @@ export interface paths {
      * @description Return parsed info for for current user.
      */
     readonly get: operations["read_users_me_api_v0_users_me_get"];
-    readonly put?: never;
-    readonly post?: never;
-    readonly delete?: never;
-    readonly options?: never;
-    readonly head?: never;
-    readonly patch?: never;
-    readonly trace?: never;
-  };
-  readonly "/api/v0/users/me/opensearch": {
-    readonly parameters: {
-      readonly query?: never;
-      readonly header?: never;
-      readonly path?: never;
-      readonly cookie?: never;
-    };
-    /**
-     * Read Users Me
-     * @description Return Opensearch access for current user.
-     */
-    readonly get: operations["read_users_me_api_v0_users_me_opensearch_get"];
     readonly put?: never;
     readonly post?: never;
     readonly delete?: never;
@@ -2451,6 +2431,7 @@ export interface components {
     readonly Body_submit_binary_to_source_api_v0_binaries_source_post: {
       /**
        * Binary
+       * Format: binary
        * @description File to submit
        */
       readonly binary: string;
@@ -2548,6 +2529,7 @@ export interface components {
     readonly Body_submit_child_binary_to_source_api_v0_binaries_child_post: {
       /**
        * Binary
+       * Format: binary
        * @description File to submit
        */
       readonly binary: string;
@@ -10008,7 +9990,7 @@ export interface operations {
       };
     };
   };
-  readonly get_system_status_api_v0_status_get: {
+  readonly read_users_me_api_v0_users_me_opensearch_get: {
     readonly parameters: {
       readonly query?: never;
       readonly header?: never;
@@ -10023,7 +10005,7 @@ export interface operations {
           readonly [name: string]: unknown;
         };
         content: {
-          readonly "application/json": components["schemas"]["SystemStatusResponse"];
+          readonly "application/json": components["schemas"]["UserAccess"];
         };
       };
       /** @description Not found */
@@ -10060,42 +10042,6 @@ export interface operations {
         };
         content: {
           readonly "application/json": components["schemas"]["UserInfo"];
-        };
-      };
-      /** @description Not found */
-      readonly 404: {
-        headers: {
-          readonly [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Something went wrong */
-      readonly 500: {
-        headers: {
-          readonly [name: string]: unknown;
-        };
-        content: {
-          readonly "application/json": components["schemas"]["BaseError"];
-        };
-      };
-    };
-  };
-  readonly read_users_me_api_v0_users_me_opensearch_get: {
-    readonly parameters: {
-      readonly query?: never;
-      readonly header?: never;
-      readonly path?: never;
-      readonly cookie?: never;
-    };
-    readonly requestBody?: never;
-    readonly responses: {
-      /** @description Successful Response */
-      readonly 200: {
-        headers: {
-          readonly [name: string]: unknown;
-        };
-        content: {
-          readonly "application/json": components["schemas"]["UserAccess"];
         };
       };
       /** @description Not found */
