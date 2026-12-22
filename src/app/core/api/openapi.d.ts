@@ -1655,6 +1655,28 @@ export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
     /**
+     * DispatcherStatusEvent
+     * @description Dispatcher status event.
+     */
+    readonly DispatcherStatusEvent: {
+      /** Type */
+      readonly type: string;
+      /** Reason */
+      readonly reason?: string | null;
+      /** Message */
+      readonly message?: string | null;
+    };
+    /**
+     * SystemStatusResponse
+     * @description Dispatcher status and the effective REST API read-only state.
+     */
+    readonly SystemStatusResponse: {
+      /** Statuses */
+      readonly statuses: readonly components["schemas"]["DispatcherStatusEvent"][];
+      /** Read Only */
+      readonly read_only: boolean;
+    };
+    /**
      * AlertHit
      * @description Alert hit that can be stored in redis.
      */
@@ -5176,6 +5198,10 @@ export interface components {
   headers: never;
   pathItems: never;
 }
+export type DispatcherStatusEvent =
+  components["schemas"]["DispatcherStatusEvent"];
+export type SystemStatusResponse =
+  components["schemas"]["SystemStatusResponse"];
 export type AlertHit = components["schemas"]["AlertHit"];
 export type AlertRule = components["schemas"]["AlertRule"];
 export type AlertRuleCreate = components["schemas"]["AlertRuleCreate"];

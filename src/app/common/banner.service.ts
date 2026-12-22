@@ -1,5 +1,8 @@
 import { inject, Injectable, signal, WritableSignal } from "@angular/core";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { of, timer } from "rxjs";
 import * as ops from "rxjs/operators";
+import { components } from "@app/core/api/openapi";
 import { ApiService } from "../core/api/api.service";
 export type Banner = {
   id: string;
@@ -15,18 +18,20 @@ export class BannerService {
   private apiService = inject(ApiService);
 
   public banners: WritableSignal<Banner[]> = signal([]);
-  public isReadonly: WritableSignal<boolean> = signal(false);
-
-  private intervalForCheck: number = 1000 * 60; // Check once a minute
-  private checkReadonlyIntervalId: number;
+  public isReadonly: WritableSignal<boolean> = signal(true);
 
   constructor() {
-    // Add or remove the readonly banner for azul.
-    this.checkReadonlyIntervalId = setInterval(
-      this.checkForReadonly,
-      this.intervalForCheck, // check once a minute
-    );
-    this.checkForReadonly();
+    // Keep checking even when healthy, and never overlap status requests.
+    timer(0, 60_000)
+      .pipe(
+        ops.exhaustMap(() =>
+          this.apiService
+            .getSystemStatus()
+            .pipe(ops.catchError(() => of(undefined))),
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe((status) => this.updateSystemStatus(status));
   }
 
   addBanner(newBanner: Banner) {
@@ -43,25 +48,69 @@ export class BannerService {
     });
   }
 
-  private checkForReadonly() {
-    this.apiService
-      .isServerReadOnly()
-      .pipe(ops.take(1))
-      .subscribe((isReadOnly) => {
-        if (isReadOnly) {
-          this.isReadonly.set(true);
-          this.addBanner({
-            id: "readonly",
-            severity: "warning",
-            message: `Azul is in a readonly state and all uploads will fail!`,
-            dismissable: false,
-          });
-        } else {
-          this.isReadonly.set(false);
-          // Only run once if the system is not in a readonly state.
-          clearInterval(this.checkReadonlyIntervalId);
-          this.removeBanner("readonly");
-        }
+  private updateSystemStatus(
+    status: components["schemas"]["SystemStatusResponse"] | undefined,
+  ) {
+    // Do not interpret an unavailable or malformed response as writable.
+    if (
+      typeof status?.read_only !== "boolean" ||
+      !Array.isArray(status.statuses)
+    ) {
+      this.isReadonly.set(true);
+      // addBanner replaces existing banners with the same ID, preventing duplicates.
+      this.addBanner({
+        id: "status-unavailable",
+        severity: "warning",
+        message:
+          "Unable to retrieve Azul system status. File uploads are disabled until status is available.",
+        dismissable: false,
       });
+      return;
+    }
+
+    this.removeBanner("status-unavailable");
+    this.isReadonly.set(status.read_only);
+    const paused = status.statuses.some(
+      (event) => event?.type === "plugins_paused",
+    );
+    const disabled = status.statuses.some(
+      (event) => event?.type === "plugins_disabled",
+    );
+
+    if (paused) {
+      this.addBanner({
+        id: "restore",
+        severity: "warning",
+        message:
+          "Plugin processing is temporarily paused. Azul may be undergoing a restore or reprocessing operation. File uploads and modifications are disabled, and information may be incomplete.",
+        dismissable: false,
+      });
+    } else {
+      this.removeBanner("restore");
+    }
+
+    if (status.read_only && !paused) {
+      this.addBanner({
+        id: "readonly",
+        severity: "warning",
+        message:
+          "Azul is in a read-only state. File uploads and modifications are disabled.",
+        dismissable: false,
+      });
+    } else {
+      this.removeBanner("readonly");
+    }
+
+    if (disabled && !paused) {
+      this.addBanner({
+        id: "plugins-disabled",
+        severity: "warning",
+        message:
+          "Plugin processing is disabled. Analysis results may be incomplete.",
+        dismissable: false,
+      });
+    } else {
+      this.removeBanner("plugins-disabled");
+    }
   }
 }

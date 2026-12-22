@@ -697,9 +697,14 @@ export class ApiService {
     );
   }
 
-  isServerReadOnly() {
-    return this.getOperation("/api/v0/readonly").pipe(
-      ops.catchError((e) => this.handle(e, false, [])),
+  /** Retrieve live system status without caching. */
+  getSystemStatus() {
+    return this.http.get<components["schemas"]["SystemStatusResponse"]>(
+      "/api/v0/status",
+      {
+        cache: false,
+        timeout: 15000,
+      },
     );
   }
 
