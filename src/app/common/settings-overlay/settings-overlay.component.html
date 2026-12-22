@@ -181,7 +181,11 @@
         </div>
       </flow-tooltip>
 
-      @if (settingsFormModel().hexViewTheme !== HexViewTheme.MONOCHROME) {
+      @if (
+        [HexViewTheme.HIGHLIGHT_ASCII, HexViewTheme.NO_THEME].includes(
+          settingsFormModel().hexViewTheme
+        )
+      ) {
         <!-- Colour settings -->
         <div class="flex flex-col gap-2">
           <flow-label
@@ -226,39 +230,43 @@
           </div>
 
           <!-- Highlighted -->
-          <div class="flex items-center gap-2">
-            <div class="w-28 shrink-0 text-sm">Highlighted</div>
+          @if (
+            settingsFormModel().hexViewTheme === HexViewTheme.HIGHLIGHT_ASCII
+          ) {
+            <div class="flex items-center gap-2">
+              <div class="w-28 shrink-0 text-sm">Highlighted</div>
 
-            <select
-              flowSelect
-              class="flex-1"
-              [formField]="settingsForm.hexViewHighlightColour"
-            >
-              @for (
-                text_colour_enums of HexViewHighlightColour
-                  | keyvalue: keepOrder;
-                track text_colour_enums.value
-              ) {
-                <option [value]="text_colour_enums.value">
-                  {{ text_colour_enums.value }}
-                </option>
-              }
-            </select>
+              <select
+                flowSelect
+                class="flex-1"
+                [formField]="settingsForm.hexViewHighlightColour"
+              >
+                @for (
+                  text_colour_enums of HexViewHighlightColour
+                    | keyvalue: keepOrder;
+                  track text_colour_enums.value
+                ) {
+                  <option [value]="text_colour_enums.value">
+                    {{ text_colour_enums.value }}
+                  </option>
+                }
+              </select>
 
-            <div
-              class="rounded px-2 py-1 font-mono text-sm"
-              [ngClass]="[
-                HexViewHighlightColourMap[
-                  settingsFormModel().hexViewHighlightColour
-                ][settingsFormModel().theme].text,
-                settingsFormModel().theme === darkColorTheme
-                  ? 'bg-azul-700'
-                  : '',
-              ]"
-            >
-              Sample Text
+              <div
+                class="rounded px-2 py-1 font-mono text-sm"
+                [ngClass]="[
+                  HexViewHighlightColourMap[
+                    settingsFormModel().hexViewHighlightColour
+                  ][settingsFormModel().theme].text,
+                  settingsFormModel().theme === darkColorTheme
+                    ? 'bg-azul-700'
+                    : '',
+                ]"
+              >
+                Sample Text
+              </div>
             </div>
-          </div>
+          }
         </div>
       }
     </div>
