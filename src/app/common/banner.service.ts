@@ -57,6 +57,7 @@ export class BannerService {
       !Array.isArray(status.statuses)
     ) {
       this.isReadonly.set(true);
+      // addBanner replaces existing banners with the same ID, preventing duplicates.
       this.addBanner({
         id: "status-unavailable",
         severity: "warning",
