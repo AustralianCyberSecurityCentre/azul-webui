@@ -44,7 +44,7 @@
     "@tailwindcss/postcss": "^4.3.3",
     "angular-auth-oidc-client": "^22.0.2",
     "angular-split": "^20.0.0",
-    "axios": "1.20.0",
+    "axios": "1.21.0",
     "axios-cache-interceptor": "1.13.0",
     "d3": "^7.9.0",
     "dagre-d3-es": "^7.0.14",
