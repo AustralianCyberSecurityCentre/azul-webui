@@ -2964,6 +2964,9 @@ export interface components {
     readonly ExceptionCodeEnum:
       | "DevelopmentCodeWithRawExceptionOnly"
       | "BedrockInvalidCredentialType"
+      | "DPGetStatusUnableToContactDP"
+      | "DPGetStatusBadStatusCode"
+      | "DPGetStatusInvalidResponse"
       | "DPGetEventsBadModelType"
       | "DPGetEventFailStatusCode"
       | "DPGetEventNotMultipartForm"
@@ -4327,6 +4330,8 @@ export interface components {
       readonly search_type: string;
       /** Search */
       readonly search: string;
+      /** Shards */
+      readonly shards?: number | null;
       /**
        * Submitter
        * @default RetrohuntServer
